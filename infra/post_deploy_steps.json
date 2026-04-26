@@ -1,0 +1,19 @@
+[
+  {
+    "service": "glue",
+    "resource_name": "aws_glue_job.api_to_postgres_etl",
+    "terraform_output_refs": {
+      "job_name": "glue_job_id",
+      "job_arn": "glue_job_arn",
+      "script_s3_path": "glue_script_s3_path",
+      "connection_name": "glue_connection_name"
+    },
+    "action": "replace_artifact",
+    "artifact": {
+      "type": "script",
+      "test_s3_path": "s3://data-pipeline-${random_suffix}/scripts/api_to_postgres_etl.py",
+      "description": "Replace the TEST Glue ETL script with the real runtime script that extracts from the external API, transforms in Spark, writes to PostgreSQL, and stages/export results to s3://data-pipeline-${random_suffix}/output/."
+    },
+    "notes": "Update the Glue job script in S3 at the exact script_location used by Terraform. Keep the same object key and overwrite the placeholder with the CI/CD-built script."
+  }
+]
